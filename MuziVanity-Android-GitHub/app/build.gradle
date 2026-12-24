@@ -6,4 +6,4 @@ android {
  signingConfigs { release { storeFile file('../muzi.jks'); storePassword System.getenv('KEYSTORE_PASSWORD') ?: 'unused'; keyAlias 'muzi'; keyPassword System.getenv('KEYSTORE_PASSWORD') ?: 'unused' } }
  buildTypes { release { signingConfig signingConfigs.release } }
 }
-dependencies { implementation 'androidx.webkit:webkit:1.12.1' }
+dependencies {\n    implementation 'androidx.webkit:webkit:1.12.1'\n    implementation 'androidx.core:core:1.15.0'\n}

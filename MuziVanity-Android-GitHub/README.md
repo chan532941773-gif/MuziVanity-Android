@@ -6,3 +6,10 @@
 数据保存在应用私有 WebView 的 IndexedDB/localStorage，关闭 Android 自动备份。卸载或清除应用数据会删除记录。原网页数据不会自动迁移，请在原网页导出 JSON 后在 APP 恢复。导出时可选择手机本地目录；不要选云盘。AI 功能会向配置的外部服务发送识别请求，若要求数据完全不出手机，不要使用 AI 或外部搜索。原有 API 密钥仍使用本地 WebView 存储，并非硬件加密。
 
 当前工程未实际编译或真机测试。首次安装后请验证添加照片、重启保留记录、飞行模式、导出及恢复、AI 联网（如需要）。
+
+
+## Android photo input behavior
+
+- The **拍照** button uses the Android camera app directly and returns the captured image to the app.
+- The **选择照片** button opens the Android system photo picker/document picker.
+- Camera output is written to the app's private external Pictures/camera directory through AndroidX FileProvider.
