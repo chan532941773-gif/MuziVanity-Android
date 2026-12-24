@@ -16,6 +16,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Find Android project
+        shell: bash
+        run: |
+          SETTINGS=$(find . -type f \( -name settings.gradle -o -name settings.gradle.kts \) -print -quit)
+          if [ -z "$SETTINGS" ]; then
+            echo "Gradle project not found"
+            exit 1
+          fi
+          PROJECT_DIR=$(dirname "$SETTINGS")
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+          echo "Android project found: $PROJECT_DIR"
+          ls -la "$PROJECT_DIR"
+
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
@@ -35,6 +48,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Restore signing key
+        working-directory: ${{ env.PROJECT_DIR }}
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -47,6 +61,7 @@ jobs:
           fi
 
       - name: Build APK
+        working-directory: ${{ env.PROJECT_DIR }}
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: gradle "$BUILD_TASK" --no-daemon --stacktrace
@@ -55,5 +70,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: MuziVanity-APK
-          path: app/build/outputs/apk/**/*.apk
+          path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/**/*.apk
           if-no-files-found: error
