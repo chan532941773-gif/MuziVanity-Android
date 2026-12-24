@@ -1,0 +1,9 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'com.muzi.vanity'
+ compileSdk 35
+ defaultConfig { applicationId 'com.muzi.vanity'; minSdk 26; targetSdk 34; versionCode 1; versionName '3.8' }
+ signingConfigs { release { storeFile file('../muzi.jks'); storePassword System.getenv('KEYSTORE_PASSWORD') ?: 'unused'; keyAlias 'muzi'; keyPassword System.getenv('KEYSTORE_PASSWORD') ?: 'unused' } }
+ buildTypes { release { signingConfig signingConfigs.release } }
+}
+dependencies { implementation 'androidx.webkit:webkit:1.12.1' }
